@@ -1,0 +1,1151 @@
+/* ============================================================
+   1. RESET
+============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Compensa o header fixo ao navegar por âncoras */
+  scroll-padding-top: 5.5rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ============================================================
+   2. VARIÁVEIS — ajuste aqui para personalizar todo o site
+============================================================ */
+:root {
+  /* Cores principais */
+  --color-primary: #111e38;        /* Azul naval */
+  --color-primary-soft: #1c2c4f;   /* Azul naval elevado */
+  --color-primary-deep: #0c1628;   /* Azul naval profundo (rodapé) */
+  --color-accent: #c5a880;         /* Dourado / champanha */
+  --color-accent-dark: #ab8d63;    /* Dourado escuro (hover) */
+  --color-accent-soft: rgba(197, 168, 128, 0.14);
+
+  /* Superfícies e texto */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f9f9f9;
+  --color-text: #3a4256;
+  --color-text-light: #f4f1ec;
+  --color-border: #e6e2db;
+  --color-whatsapp: #25d366;
+
+  /* Tipografia */
+  --font-heading: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --fs-hero: clamp(2.2rem, 4.5vw, 3.3rem);
+  --fs-title: clamp(1.7rem, 3.2vw, 2.4rem);
+  --fs-card-title: 1.2rem;
+  --fs-body: 1rem;
+  --fs-small: 0.85rem;
+
+  /* Ritmo e forma */
+  --section-padding: clamp(4.5rem, 9vw, 7rem);
+  --container-width: 70rem;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 4px 14px rgba(17, 30, 56, 0.06);
+  --shadow: 0 14px 36px rgba(17, 30, 56, 0.1);
+  --shadow-lg: 0 22px 48px rgba(17, 30, 56, 0.16);
+  --transition: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ============================================================
+   3. BASE / TIPOGRAFIA
+============================================================ */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   4. ANIMAÇÕES
+============================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Entrada suave do conteúdo do hero */
+.hero__content > * {
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero__content > *:nth-child(2) { animation-delay: 0.1s; }
+.hero__content > *:nth-child(3) { animation-delay: 0.2s; }
+.hero__content > *:nth-child(4) { animation-delay: 0.3s; }
+.hero__content > *:nth-child(5) { animation-delay: 0.4s; }
+.hero__content > *:nth-child(6) { animation-delay: 0.5s; }
+
+.hero__figure {
+  animation: fadeIn 1s ease 0.3s both;
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   5. LAYOUT / UTILITÁRIOS
+============================================================ */
+.container {
+  width: min(var(--container-width), 100% - 3rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-padding);
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section--dark {
+  background:
+    radial-gradient(ellipse at top right, rgba(197, 168, 128, 0.12), transparent 55%),
+    linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-soft) 100%);
+}
+
+.section__header {
+  max-width: 44rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.section__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.85rem;
+}
+
+.section__eyebrow--accent {
+  color: var(--color-accent);
+}
+
+.section__title {
+  font-size: var(--fs-title);
+}
+
+.section__title--light {
+  color: #ffffff;
+}
+
+/* Filete dourado com losango central */
+.section__divider {
+  position: relative;
+  width: 5.5rem;
+  height: 1px;
+  margin: 1.25rem auto 0;
+  background-color: var(--color-accent);
+}
+
+.section__divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.section__divider--left {
+  margin-inline: 0;
+  margin-bottom: 1.75rem;
+}
+
+.section__subtitle {
+  margin-top: 1.5rem;
+}
+
+/* ============================================================
+   6. ELEMENTOS: BOTÕES
+============================================================ */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.btn--primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-soft) 100%
+  );
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-dark) 0%,
+    var(--color-accent) 100%
+  );
+  color: var(--color-primary);
+}
+
+.btn--outline {
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.btn--outline:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ============================================================
+   7. HEADER / NAVEGAÇÃO
+============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 5rem;
+}
+
+/* Logomarca com emblema */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo__mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.35rem;
+  color: var(--color-accent);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-soft) 100%
+  );
+  border-radius: var(--radius);
+}
+
+.logo__stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}
+
+.logo__sub {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  color: var(--color-accent-dark);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  padding-block: 0.4rem;
+  transition: color var(--transition);
+}
+
+/* Sublinhado dourado animado */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--color-accent-dark);
+}
+
+.nav__link:hover::after,
+.nav__link--active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Menu mobile: checkbox hack (sem JavaScript) */
+.menu-toggle {
+  display: none;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.menu-btn__bar {
+  width: 26px;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* ============================================================
+   8. HERO: APRESENTAÇÃO DO ADVOGADO
+============================================================ */
+.hero {
+  position: relative;
+  background-color: var(--color-bg);
+  padding-block: var(--section-padding);
+  overflow: hidden;
+}
+
+/* Marca d'água decorativa no canto */
+.hero::before {
+  content: "\2696";
+  position: absolute;
+  right: -2rem;
+  top: -3rem;
+  font-size: 22rem;
+  line-height: 1;
+  color: var(--color-accent-soft);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: 1rem;
+}
+
+.hero__name {
+  font-size: var(--fs-hero);
+}
+
+.hero__role {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.hero__divider {
+  position: relative;
+  width: 5.5rem;
+  height: 1px;
+  margin-block: 1.6rem;
+  background-color: var(--color-accent);
+}
+
+.hero__divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hero__text {
+  max-width: 32rem;
+  font-size: 1.06rem;
+  font-weight: 300;
+  margin-bottom: 2.4rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__figure {
+  position: relative;
+  max-width: 26rem;
+  justify-self: end;
+}
+
+.hero__figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Moldura dourada deslocada atrás do retrato */
+.hero__figure::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem -1.4rem -1.4rem 1.4rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+}
+
+/* ============================================================
+   9. ÁREAS DE ATUAÇÃO
+============================================================ */
+.areas__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem 2.5rem;
+}
+
+.area {
+  position: relative;
+  background-color: var(--color-bg);
+  padding: 1.9rem 2rem 1.9rem 2.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Barra dourada lateral que engrossa no hover */
+.area::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--color-accent) 0%,
+    var(--color-accent-dark) 100%
+  );
+  transition: width var(--transition);
+}
+
+.area:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.area:hover::before {
+  width: 6px;
+}
+
+.area__title {
+  font-size: var(--fs-card-title);
+  margin-bottom: 0.6rem;
+}
+
+.area__text {
+  font-size: 0.94rem;
+}
+
+/* ============================================================
+   10. LINKS DE INTERESSE
+============================================================ */
+.links__list {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.links__list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.links__list a {
+  position: relative;
+  display: block;
+  padding: 1rem 0.5rem 1rem 1.75rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  transition: color var(--transition), padding-left var(--transition),
+    background-color var(--transition);
+}
+
+/* Losango dourado como marcador */
+.links__list a::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-accent);
+  transform: translateY(-50%) rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.links__list a:hover {
+  color: var(--color-accent-dark);
+  padding-left: 2.25rem;
+  background-color: var(--color-accent-soft);
+}
+
+.links__list a:hover::before {
+  transform: translateY(-50%) rotate(225deg);
+}
+
+/* ============================================================
+   11. PROFISSIONAL (BIOGRAFIA)
+============================================================ */
+.pro__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.pro__figure {
+  position: relative;
+}
+
+.pro__figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.pro__figure::after {
+  content: "";
+  position: absolute;
+  inset: -1.4rem 1.4rem 1.4rem -1.4rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+.pro__text {
+  color: var(--color-text-light);
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+
+.pro__text:first-of-type::first-letter {
+  font-family: var(--font-heading);
+  font-size: 2.9em;
+  font-weight: 600;
+  float: left;
+  line-height: 0.9;
+  padding-right: 0.14em;
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   12. ARTIGOS JURÍDICOS (CARROSSEL)
+============================================================ */
+.carousel {
+  position: relative;
+}
+
+/* Trilho rolável com "imã" nos cards (scroll-snap) */
+.carousel__track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.25rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.carousel__track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.carousel__track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.carousel__track::-webkit-scrollbar-thumb {
+  background-color: var(--color-accent);
+  border-radius: 999px;
+}
+
+.carousel__track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Setas de navegação */
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition);
+}
+
+.carousel__btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel__btn--prev {
+  left: -1.4rem;
+}
+
+.carousel__btn--next {
+  right: -1.4rem;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  /* 3 cards visíveis por vez no desktop */
+  flex: 0 0 calc((100% - 4rem) / 3);
+  scroll-snap-align: start;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.post:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.post__media {
+  overflow: hidden;
+}
+
+.post__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.post:hover .post__media img {
+  transform: scale(1.06);
+}
+
+.post__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.9rem;
+}
+
+.post__meta {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.65rem;
+}
+
+.post__title {
+  font-size: var(--fs-card-title);
+  margin-bottom: 0.75rem;
+}
+
+.post__title a {
+  transition: color var(--transition);
+}
+
+.post__title a:hover {
+  color: var(--color-accent-dark);
+}
+
+.post__excerpt {
+  font-size: 0.94rem;
+  margin-bottom: 1.5rem;
+}
+
+.post__link {
+  margin-top: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  transition: color var(--transition), letter-spacing var(--transition);
+}
+
+.post__link:hover {
+  color: var(--color-primary);
+  letter-spacing: 0.16em;
+}
+
+/* ============================================================
+   13. CONTATO
+============================================================ */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.contact__item {
+  margin-bottom: 1.75rem;
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--color-accent);
+}
+
+.contact__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.3rem;
+}
+
+.contact__item a {
+  color: var(--color-primary);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.contact__item a:hover {
+  color: var(--color-accent-dark);
+}
+
+/* Formulário */
+.contact__form {
+  background-color: var(--color-bg-alt);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  border-top: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form__field {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.form__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.45rem;
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact__form textarea {
+  resize: vertical;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* ============================================================
+   14. RODAPÉ
+============================================================ */
+.footer {
+  background:
+    radial-gradient(ellipse at bottom left, rgba(197, 168, 128, 0.08), transparent 50%),
+    var(--color-primary-deep);
+  color: rgba(244, 241, 236, 0.75);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  padding-block: 2.75rem;
+}
+
+.logo--footer .logo__name {
+  color: var(--color-text-light);
+}
+
+.footer__social {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(197, 168, 128, 0.4);
+  border-radius: 50%;
+  color: var(--color-accent);
+  transition: background-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+.footer__social a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+.footer__top {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+
+.footer__top:hover {
+  color: #ffffff;
+}
+
+.footer__bottom {
+  padding-block: 1.4rem;
+  text-align: center;
+  font-size: 0.76rem;
+  border-top: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+/* ============================================================
+   15. BOTÃO FLUTUANTE WHATSAPP
+============================================================ */
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Pulso sutil chamando atenção para a conversão */
+.whatsapp-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-whatsapp);
+  animation: pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   16. MEDIA QUERIES
+============================================================ */
+
+/* Laptops menores e tablets em paisagem (até 1024px):
+   carrossel exibe 2 cards por vez */
+@media (max-width: 64rem) {
+  .post {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+}
+
+/* Tablets (até 768px) */
+@media (max-width: 48rem) {
+  /* Navegação colapsa em painel vertical */
+  .menu-btn {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .menu-toggle:checked ~ .nav {
+    max-height: 26rem;
+  }
+
+  /* Ícone hambúrguer vira "X" quando aberto */
+  .menu-toggle:checked ~ .menu-btn .menu-btn__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle:checked ~ .menu-btn .menu-btn__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked ~ .menu-btn .menu-btn__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.25rem;
+  }
+
+  .nav__list li {
+    width: 100%;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  /* Seções em duas colunas colapsam para uma */
+  .hero__inner,
+  .pro__inner,
+  .contact__grid,
+  .areas__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Carrossel: 1 card por vez, setas mais discretas */
+  .post {
+    flex-basis: calc(100% - 2rem);
+  }
+
+  .carousel__btn--prev {
+    left: -0.5rem;
+  }
+
+  .carousel__btn--next {
+    right: -0.5rem;
+  }
+
+  .hero::before {
+    font-size: 14rem;
+  }
+
+  .hero__figure {
+    order: -1;
+    justify-self: start;
+    max-width: 20rem;
+  }
+
+  .pro__figure {
+    max-width: 26rem;
+  }
+}
+
+/* Smartphones (até 480px) */
+@media (max-width: 30rem) {
+  .form__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .area {
+    padding: 1.6rem 1.4rem 1.6rem 1.7rem;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .whatsapp-float {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
